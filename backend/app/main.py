@@ -2,10 +2,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_cors_origins
 from app.database import engine, Base
+from app.config import get_settings
 from app.routes import auth, clients, appointments, consultations, followups, dashboard, ai
 
-# Create all tables
-Base.metadata.create_all(bind=engine)
+settings = get_settings()
+
+
+def create_tables_if_configured() -> None:
+    if settings.AUTO_CREATE_TABLES or settings.DATABASE_URL.startswith("sqlite"):
+        Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="AstroCRM",
@@ -21,6 +26,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+def startup_event():
+    create_tables_if_configured()
 
 # Include routers
 app.include_router(auth.router)

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     GROQ_API_KEY: str = ""
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    AUTO_CREATE_TABLES: bool = False
 
     class Config:
         env_file = Path(__file__).resolve().parents[1] / ".env"

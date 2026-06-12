@@ -116,7 +116,10 @@ Follow these steps to run the application locally.
    ACCESS_TOKEN_EXPIRE_MINUTES=1440
    GROQ_API_KEY=your_groq_api_key_here
    CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+   AUTO_CREATE_TABLES=false
    ```
+
+   If you use SQLite locally, the backend creates tables automatically. For PostgreSQL, set `AUTO_CREATE_TABLES=true` only if you want the app to create missing tables on startup.
 
 6. **Seed the Database**:
    Initialize database tables and generate demo clients, consultations, appointments, and follow-ups:
