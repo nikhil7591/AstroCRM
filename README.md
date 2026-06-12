@@ -115,6 +115,7 @@ Follow these steps to run the application locally.
    SECRET_KEY=generate-a-secure-random-key-here
    ACCESS_TOKEN_EXPIRE_MINUTES=1440
    GROQ_API_KEY=your_groq_api_key_here
+   CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
    ```
 
 6. **Seed the Database**:
@@ -148,6 +149,8 @@ Follow these steps to run the application locally.
    ```ini
    VITE_API_URL=http://localhost:8000
    ```
+
+   The frontend API client reads `VITE_API_URL`, and the backend reads `CORS_ORIGINS` to allow the frontend origin during local development.
 
 4. **Run Vite Dev Server**:
    ```bash
